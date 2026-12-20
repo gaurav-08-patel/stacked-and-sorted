@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-paper: #faf6ef;
+  --color-paper-soft: #f3ecdf;
+  --color-ink: #1c1712;
+  --color-ink-soft: #5c5348;
+  --color-accent: #c7501f;
+  --color-rule: #ddd2bf;
+  --color-night: #181818;
+  --color-night-soft: #212121;
+  --color-cream: #f2f2f0;
+  --color-cream-soft: #a8a8a3;
+  --color-rule-dark: #333333;
+}
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  :where(button, [role="button"], a, label[for], summary, select, input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  :disabled, [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+/* Smooth light/dark colour cross-fade (colours only, never layout) */
+body, header, footer, main, a, button, input, div, section, article, nav, span, p, h1, h2, h3, li, figure, figcaption, blockquote {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.35s;
+  transition-timing-function: ease;
+}
+.dark body { background: var(--color-night); color: var(--color-cream); }
+
+::selection { background: #c7501f; color: #faf6ef; }
+
+/* Subtle motion only — felt, not seen. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+/* backwards fill: no retained transform, so position:fixed children (modals) stay viewport-fixed */
+.fade-up { animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.overlay-in { animation: overlay-in 0.3s ease-out; }
+.dialog-in { animation: dialog-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover, .group:hover .link-underline { background-size: 100% 1px; }
+
+.arrow-nudge { display: inline-block; transition: transform 0.3s ease; }
+.group:hover .arrow-nudge, a:hover > .arrow-nudge { transform: translateX(4px); }
+
+.img-zoom img { transition: transform 0.6s ease; }
+.group:hover .img-zoom img { transform: scale(1.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-up, .reveal { opacity: 1; transform: none; }
+}

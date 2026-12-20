@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getCategories, getPosts } from "@/lib/sanity";
+import PostRow from "@/components/PostRow";
+import Reveal from "@/components/Reveal";
+import { createMetadata } from "@/lib/seo";
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return (await getCategories()).map((c) => ({ slug: c.slug }));
+}
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const slug = (await params).slug;
+  const cat = (await getCategories()).find((c) => c.slug === slug);
+  return cat ? createMetadata({ title: cat.title, description: cat.description, path: `/category/${cat.slug}` }) : {};
+}
+export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const slug = (await params).slug;
+  const [categories, posts] = await Promise.all([getCategories(), getPosts()]);
+  const cat = categories.find((c) => c.slug === slug);
+  if (!cat) notFound();
+  const list = posts.filter((p) => p.category === slug);
+  return (
+    <div className="pt-10 sm:pt-14">
+      <p className="fade-up flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink-soft dark:text-cream-soft">
+        <span className="inline-block h-px w-10 bg-accent" /> CATEGORY
+      </p>
+      <h1 className="fade-up mt-4 font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]" style={{ animationDelay: "80ms" }}>{cat.title}</h1>
+      <p className="fade-up mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft dark:text-cream-soft" style={{ animationDelay: "160ms" }}>{cat.description}</p>
+      <div className="mt-8 flex flex-wrap gap-2">
+        {categories.map((c) => (
+          <Link key={c.slug} href={`/category/${c.slug}`}
+            className={`flex min-h-11 items-center rounded-full border px-4 text-sm ${c.slug === slug ? "border-accent text-accent" : "border-rule dark:border-rule-dark"}`}>{c.title}</Link>
+        ))}
+      </div>
+      <div className="mt-8 divide-y divide-rule border-t border-rule dark:divide-rule-dark dark:border-rule-dark">
+        {list.length ? list.map((p) => <Reveal key={p.slug}><PostRow post={p} /></Reveal>)
+          : <p className="py-10 text-ink-soft dark:text-cream-soft">No posts here yet — the first one is being sorted.</p>}
+      </div>
+    </div>
+  );
+}
