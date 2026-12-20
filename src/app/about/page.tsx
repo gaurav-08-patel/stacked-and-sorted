@@ -39,7 +39,7 @@ export default async function AboutPage() {
         </div>
         <Reveal>
           <figure>
-            <Image src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=1200&q=80&auto=format&fit=crop" alt="A student desk with a laptop, notebook and coffee" width={900} height={1050} className="aspect-[6/7] w-full rounded-2xl object-cover" />
+            <Image src="/about-desk.jpg" alt="A student desk with a laptop, notebook and coffee" width={900} height={1050} className="aspect-[6/7] w-full rounded-2xl object-cover" />
             <figcaption className="mt-3 flex items-center gap-2 text-sm text-ink-soft dark:text-cream-soft">{author.name}, {author.location} <span className="text-accent">●</span></figcaption>
           </figure>
         </Reveal>
