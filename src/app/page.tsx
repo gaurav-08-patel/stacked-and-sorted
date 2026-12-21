@@ -59,14 +59,14 @@ export default async function Home() {
         </div>
         <nav
           aria-label="Categories"
-          className="fade-up mt-12 grid border-y border-rule dark:border-rule-dark sm:grid-cols-3"
+          className={`fade-up mt-12 grid border-y border-rule dark:border-rule-dark ${categories.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}
           style={{ animationDelay: "270ms" }}
         >
           {categories.map((c, i) => (
             <Link
               key={c.slug}
               href={`/category/${c.slug}`}
-              className={`group flex min-h-14 items-center gap-4 px-1 py-4 sm:px-5 ${i > 0 ? "border-t border-rule dark:border-rule-dark sm:border-l sm:border-t-0" : ""}`}
+              className={`group flex min-h-14 items-center gap-4 px-1 py-4 sm:px-5 ${i > 0 ? `border-t border-rule dark:border-rule-dark sm:border-l ${categories.length >= 4 && i === 2 ? "sm:border-l-0 sm:border-t lg:border-l lg:border-t-0" : categories.length >= 4 && i > 2 ? "sm:border-t lg:border-t-0" : "sm:border-t-0"}` : ""}`}
             >
               <span className="text-sm font-semibold text-accent">
                 {String(i + 1).padStart(2, "0")}
