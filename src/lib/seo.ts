@@ -18,10 +18,13 @@ import type { Metadata } from "next";
  * Posts additionally pass: image, type: "article", publishedTime, author, tags.
  */
 export const SITE_NAME = "Stacked & Sorted";
-export const DEFAULT_TITLE = "Stacked & Sorted — Trending tech and AI, sorted and explained daily";
+export const DEFAULT_TITLE =
+  "Stacked & Sorted — Trending tech and AI, sorted and explained daily";
 export const SITE_DESCRIPTION =
   "Trending tech and AI, explained clearly every day. No noise, just the useful parts.";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sorted.gkp.dev";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sorted.gauravkp.dev"
+).replace(/\/+$/, "");
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 export type CreateMetadataOptions = {
@@ -54,7 +57,9 @@ export function createMetadata({
   noIndex = false,
 }: CreateMetadataOptions = {}): Metadata {
   const canonicalPath = canonical ?? path ?? "/";
-  const url = canonicalPath.startsWith("http") ? canonicalPath : `${SITE_URL}${canonicalPath}`;
+  const url = canonicalPath.startsWith("http")
+    ? canonicalPath
+    : `${SITE_URL}${canonicalPath}`;
   const fullTitle = title ? `${title} — ${SITE_NAME}` : DEFAULT_TITLE;
   return {
     metadataBase: new URL(SITE_URL),
@@ -71,7 +76,9 @@ export function createMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type,
-      images: [{ url: image, width: 1200, height: 630, alt: title || SITE_NAME }],
+      images: [
+        { url: image, width: 1200, height: 630, alt: title || SITE_NAME },
+      ],
       ...(type === "article"
         ? { publishedTime, authors: author ? [author] : undefined, tags }
         : {}),
@@ -83,6 +90,8 @@ export function createMetadata({
       images: [image],
     },
     icons: { icon: "/icon", apple: "/icon" },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
   };
 }

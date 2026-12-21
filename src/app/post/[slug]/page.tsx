@@ -7,7 +7,7 @@ import PostRow, { formatDate } from "@/components/PostRow";
 import CodeBlock from "@/components/CodeBlock";
 import Reveal from "@/components/Reveal";
 import ShareButton from "@/components/ShareButton";
-import { createMetadata } from "@/lib/seo";
+import { createMetadata, SITE_URL } from "@/lib/seo";
 import ShimmerImage from "@/components/ShimmerImage";
 
 export const revalidate = 3600;
@@ -48,7 +48,7 @@ export default async function PostPage({
       all.filter((p) => p.slug !== post.slug && p.category !== post.category),
     )
     .slice(0, 2);
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://sorted.gkp.dev";
+  const base = SITE_URL;
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -124,7 +124,7 @@ export default async function PostPage({
           </p>
           <ShareButton
             title={post.title}
-            url={`${process.env.NEXT_PUBLIC_SITE_URL || "https://sorted.gkp.dev"}/post/${post.slug}`}
+            url={`${SITE_URL}/post/${post.slug}`}
           />
         </div>
         <div className="mt-8">

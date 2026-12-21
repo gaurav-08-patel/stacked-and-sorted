@@ -8,6 +8,7 @@ type ShimmerImageProps = ImageProps & { sanitySource?: SanityImageSource };
 
 export default function ShimmerImage({
   className = "",
+  alt,
   onLoad,
   onError,
   src,
@@ -43,6 +44,7 @@ export default function ShimmerImage({
         {...props}
         ref={imageRef}
         src={src}
+        alt={alt}
         loader={
           sanitySource
             ? ({ width }) => sanityImageUrl(sanitySource, width)

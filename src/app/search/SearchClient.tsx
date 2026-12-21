@@ -4,6 +4,7 @@ import ShimmerImage from "@/components/ShimmerImage";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Post, Category } from "@/lib/data";
+import { formatDate } from "@/lib/date";
 import { highlightMatch, searchPosts } from "@/lib/search";
 
 export default function SearchClient({
@@ -130,12 +131,7 @@ export default function SearchClient({
                 <span className="text-accent">{catName(p.category)}</span>
                 <span className="text-ink-soft dark:text-cream-soft">
                   {" "}
-                  ·{" "}
-                  {new Date(p.publishedAt + "T00:00:00").toLocaleDateString(
-                    "en-GB",
-                    { day: "numeric", month: "short", year: "numeric" },
-                  )}{" "}
-                  · {p.readingTime} min read
+                  · {formatDate(p.publishedAt)} · {p.readingTime} min read
                 </span>
               </p>
               <h2 className="mt-2 font-serif text-[26px] leading-snug font-semibold">

@@ -28,6 +28,10 @@
     label[for],
     summary,
     select,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input[type="search"],
     input[type="checkbox"],
     input[type="radio"]
   ) {

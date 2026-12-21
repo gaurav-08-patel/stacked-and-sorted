@@ -1,28 +1,10 @@
 import Link from "next/link";
 import ShimmerImage from "@/components/ShimmerImage";
 import type { Post } from "@/lib/data";
+import { formatDate } from "@/lib/date";
 import { categoryTitle } from "@/lib/sanity";
 
-export function formatDate(iso?: string | null) {
-  if (!iso) return "";
-  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(iso);
-  const date = new Date(dateOnly ? `${iso}T00:00:00` : iso);
-  if (!Number.isFinite(date.getTime())) return "";
-  if (dateOnly) {
-    const [year, month, day] = iso.split("-").map(Number);
-    if (
-      date.getFullYear() !== year ||
-      date.getMonth() !== month - 1 ||
-      date.getDate() !== day
-    )
-      return "";
-  }
-  return date.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
+export { formatDate };
 export function Meta({ post }: { post: Post }) {
   return (
     <p className="text-[11px] font-semibold uppercase tracking-[0.14em]">

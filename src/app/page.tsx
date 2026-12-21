@@ -101,7 +101,7 @@ export default async function Home() {
                   width={1100}
                   height={700}
                   priority
-                  sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1199px) calc(61.54vw - 59px), 680px"
+                  sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1199px) calc(61.54vw - 64px), 680px"
                   placeholder={featured.imageLqip ? "blur" : "empty"}
                   blurDataURL={featured.imageLqip}
                   className="aspect-[16/10] w-full object-cover"

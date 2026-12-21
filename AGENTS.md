@@ -9,7 +9,7 @@ You are editing **Stacked & Sorted**, Gaurav Kumar Patel's daily blog. Read this
 - Tagline: "The internet, stacked and sorted for you." Supporting line: "Trending tech and AI, explained clearly every day. No noise, just the useful parts."
 - Content pillars (categories): **AI Tools**, **Tech Explained**, **Trending**. More categories may be added later in Sanity with zero code.
 - Readers only read. **There are no reader accounts, logins, comments, or dashboards — do not add them** unless Gaurav explicitly asks.
-- Long-term goal includes Google AdSense once traffic grows, so keep About/Privacy/Contact pages, clean ad-friendly layout, and strong SEO. The site is meant to live on a subdomain of a domain Gaurav owns (planned: `sorted.gkp.dev`).
+- Long-term goal includes Google AdSense once traffic grows, so keep About/Privacy/Contact pages, clean ad-friendly layout, and strong SEO. The site is meant to live at `sorted.gauravkp.dev`.
 
 ## 2. Stack
 
@@ -23,30 +23,33 @@ You are editing **Stacked & Sorted**, Gaurav Kumar Patel's daily blog. Read this
 ## 3. Design system (exact — do not drift)
 
 ### Colours (Tailwind tokens in `globals.css`)
-| Token | Value | Use |
-|---|---|---|
-| `paper` | `#FAF6EF` | light background (warm off-white) |
-| `paper-soft` | `#F3ECDF` | soft fills (search box) |
-| `ink` | `#1C1712` | primary text (near-black) |
-| `ink-soft` | `#5C5348` | secondary text |
-| `accent` | `#C7501F` | burnt orange — the ONLY accent colour |
-| `rule` | `#DDD2BF` | thin ruled lines / borders (light) |
-| `night` | `#181818` | dark background |
-| `night-soft` | `#212121` | dark fills |
-| `cream` | `#F2F2F0` | dark-mode primary text |
-| `cream-soft` | `#A8A8A3` | dark-mode secondary text |
-| `rule-dark` | `#333333` | borders in dark mode |
+
+| Token        | Value     | Use                                   |
+| ------------ | --------- | ------------------------------------- |
+| `paper`      | `#FAF6EF` | light background (warm off-white)     |
+| `paper-soft` | `#F3ECDF` | soft fills (search box)               |
+| `ink`        | `#1C1712` | primary text (near-black)             |
+| `ink-soft`   | `#5C5348` | secondary text                        |
+| `accent`     | `#C7501F` | burnt orange — the ONLY accent colour |
+| `rule`       | `#DDD2BF` | thin ruled lines / borders (light)    |
+| `night`      | `#181818` | dark background                       |
+| `night-soft` | `#212121` | dark fills                            |
+| `cream`      | `#F2F2F0` | dark-mode primary text                |
+| `cream-soft` | `#A8A8A3` | dark-mode secondary text              |
+| `rule-dark`  | `#333333` | borders in dark mode                  |
 
 Use tokens (`bg-paper`, `text-ink-soft`, `border-rule`, `dark:bg-night`, …), never raw hex in components. Code blocks are the one exception: fixed neutral charcoal `#1E1E1E` background in both themes.
 
 ### Typography
+
 - Headlines/logo: `font-serif` (Fraunces), medium/semibold, tight tracking, large sizes (masthead ~72px desktop, page titles 52–88px, post title ~54px).
 - Body/UI: `font-sans` (Inter), 15–18px, line-height ~1.6–1.75 for article text.
 - Eyebrow/meta labels: 11–12px, uppercase, letter-spacing `0.14em`–`0.22em`, category name in accent.
-- Italic serif is used for emphasis inside headlines (e.g. "*stacked and sorted for you*") and pull-quotes.
+- Italic serif is used for emphasis inside headlines (e.g. "_stacked and sorted for you_") and pull-quotes.
 - Logo lockup everywhere: `Stacked & Sorted` + accent full stop: `Stacked & Sorted.`
 
 ### Layout & spacing
+
 - Container: `max-w-[1200px]`, side padding `px-5 sm:px-8`, centred.
 - 8pt spacing grid: use Tailwind spacing multiples (4 = half-step only for fine detail).
 - Article reading column: `max-w-[68ch]`. Related/keep-reading column: `max-w-[860px]`.
@@ -55,16 +58,20 @@ Use tokens (`bg-paper`, `text-ink-soft`, `border-rule`, `dark:bg-night`, …), n
 - Tap targets ≥ 44px (`min-h-11` / `h-11 w-11`).
 
 ### Responsive
+
 - Mobile: single column, image above title, compact header (logo, search icon, theme toggle, hamburger menu), category tabs stack vertically with rules between.
 - `sm:` and `lg:` breakpoints do the work; check every change at ~390px and ~1440px widths.
 
 ### Dark mode
+
 - Class strategy: `.dark` on `<html>`; custom variant declared in `globals.css` (`@custom-variant dark`). **Light is the default.**
 - Toggle component: `src/components/ThemeToggle.tsx`; choice persisted in `localStorage` key `theme`; an inline script in `layout.tsx` applies it before paint (no flash). Colour cross-fade via `transition` on `body`.
 - Every new element needs dark styles: pair `text-ink-soft` with `dark:text-cream-soft`, `border-rule` with `dark:border-rule-dark`, etc. Check contrast both ways — never light-on-light.
 
 ### Animation (subtle only — Gaurav's explicit rule)
-Gaurav's words: *"do not make it too much animation."* Animation should be **felt, not seen**. If a visitor notices the animation itself, it is too much.
+
+Gaurav's words: _"do not make it too much animation."_ Animation should be **felt, not seen**. If a visitor notices the animation itself, it is too much.
+
 - First load: masthead/page-title elements fade in with slight upward drift, staggered 0/80–90/160–180/270ms. Use class `fade-up` + inline `animationDelay`.
 - Scroll: rows, images, code blocks, pull-quotes reveal **once** via `<Reveal>` (`src/components/Reveal.tsx`, IntersectionObserver, adds `.is-visible`, then disconnects). Never re-animate on scroll back.
 - Dialogs/overlays (search): backdrop fade (`overlay-in` 300ms) + panel fade/scale (`dialog-in` 350ms). Mobile menu uses `dialog-in`.
@@ -97,7 +104,7 @@ stacked-and-sorted/
     │   ├── contact/page.tsx
     │   ├── not-found.tsx      ← custom 404
     │   ├── sitemap.ts         ← /sitemap.xml
-    │   ├── robots.ts          ← /robots.txt (disallows /studio)
+    │   ├── robots.ts          ← /robots.txt (allows crawling; Studio uses noindex metadata)
     │   ├── feed.xml/route.ts  ← RSS feed
     │   └── studio/[[...tool]]/page.tsx  ← embedded Sanity Studio (or setup notice)
     ├── components/
@@ -128,24 +135,28 @@ The site has **two data modes**, switched purely by environment variables:
 All pages call only `getPosts()`, `getPost(slug)`, `getCategories()` from `src/lib/sanity.ts`. **Never fetch Sanity directly in a page, and never import sample data into a page** (exception: `author` and `categories` for the footer, already wired). New data needs go through `sanity.ts` with the same fallback pattern.
 
 ### Exact steps to switch from demo data to Sanity
+
 1. Gaurav creates a free project at sanity.io/manage (dataset `production`), copies the Project ID.
 2. Sanity dashboard → API → CORS origins: add `http://localhost:3000` and the production domain.
 3. Copy `.env.example` → `.env.local`, set `NEXT_PUBLIC_SANITY_PROJECT_ID=<id>` (dataset/api-version defaults are fine), restart dev server / redeploy.
 4. Open `/studio`, log in, create categories **AI Tools / Tech Explained / Trending** first (slugs `ai-tools`, `tech-explained`, `trending`), then posts, choosing a category per post.
 5. Publish → site now serves Sanity content. To return to demo mode, unset the env var.
 
-Env vars: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (default `production`), `NEXT_PUBLIC_SANITY_API_VERSION` (default `2024-12-01`), `NEXT_PUBLIC_SITE_URL` (default `https://sorted.gkp.dev`, used for metadata/sitemap/RSS absolute URLs). Never commit `.env.local`; never put secrets in `NEXT_PUBLIC_*` vars.
+Env vars: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (default `production`), `NEXT_PUBLIC_SANITY_API_VERSION` (default `2024-12-01`), `NEXT_PUBLIC_SITE_URL` (default `https://sorted.gauravkp.dev`, used for metadata/sitemap/RSS absolute URLs). Never commit `.env.local`; never put secrets in `NEXT_PUBLIC_*` vars.
 
 ### Content model
+
 - **Post**: title, slug, excerpt, `category` (**reference** to a category document — one main category per post), `tags` (free keyword strings for search/SEO), author reference, mainImage, publishedAt, readingTime (minutes, number), featured (boolean — home hero), body.
 - **Body blocks** (sample-data `Block` union in `data.ts`, mirrored in the Sanity schema): `paragraph`, `heading`, `code` (language, filename, code), `quote` (text, attribution), `image` (src, caption). The GROQ projection in `sanity.ts` maps Sanity blocks to this shape. If you add a block type, update: `data.ts` type, `schemas/post.ts`, the GROQ projection, and the renderer in `post/[slug]/page.tsx` — all four.
 - **Category**: title, slug, description. Categories are documents, not typed keywords — that is why adding one needs no code.
 - Category filtering GROQ pattern: `*[_type == "post" && category->slug.current == $slug]` (the `->` follows the reference).
 
 ### How search works
+
 `src/app/search/SearchClient.tsx` (client component) receives all posts from the server page and filters in-memory: title/excerpt/tags contain the query (case-insensitive) + optional category tab. Matching title text is highlighted with `<mark>` in soft accent. Initial query comes from `?q=` (the header search overlay and post tag pills link here). If the blog grows to hundreds of posts, move search to a GROQ query — until then, client filtering is correct and fast.
 
 ### How theme works
+
 See §3 Dark mode. Toggle in header (desktop + mobile), persisted, light default, no flash.
 
 ## 6. How to make common changes
@@ -160,26 +171,33 @@ See §3 Dark mode. Toggle in header (desktop + mobile), persisted, light default
 - **Change animation** → keyframes/classes in `globals.css`, stagger delays inline, reveal threshold in `Reveal.tsx`. Stay inside §3 motion rules.
 
 ## 7. SEO conventions
+
 - Every page exports `metadata` (title + description); posts add OpenGraph article + image. Title template: `%s — Stacked & Sorted`.
 - `sitemap.ts` / `robots.ts` / `feed.xml` must keep working and include new static routes.
 - One `<h1>` per page; semantic landmarks (`header`, `main`, `footer`, `article`, `nav` with aria-labels); alt text on meaningful images (decorative thumbnails use `alt=""` because the adjacent title link describes them).
 
 ## 8. Testing — required before claiming done
+
 Never say "done" without running these and reporting actual output:
+
 ```bash
 npm install
 npm run build          # must pass with zero errors
 npm start              # production server (note the port)
 ```
+
 Then curl every route and record status codes (expect 200; unknown post slug expect 404):
+
 ```
 /  /categories  /category/ai-tools  /category/tech-explained  /category/trending
 /post/free-ai-tools-students  /about  /search  /privacy  /contact
 /sitemap.xml  /robots.txt  /feed.xml  /studio
 ```
+
 Also verify: key text present in home HTML ("Stacked & Sorted", "The internet, stacked", "AI TOOLS"); search works (`/search?q=free`); dark toggle persists; mobile width (~390px) has no horizontal overflow; reduced-motion disables animation. Screenshot desktop + mobile if a headless browser is available and compare against the design (warm paper, serif masthead, ruled rows). Fix failures and re-run; report what you actually observed, including anything you could not verify.
 
 ## 9. Do-not-break rules
+
 1. **No blue/purple gradients, no glassmorphism, no glowing blobs, no generic SaaS hero, no stock three-card feature rows, no fake stats/testimonials.** Editorial only.
 2. **Light theme is default.** Dark is a variant, same layout.
 3. **Animation subtle only** (§3). Less is better; when in doubt, remove it.
@@ -192,7 +210,9 @@ Also verify: key text present in home HTML ("Stacked & Sorted", "The internet, s
 10. Do not commit `.env.local`, `node_modules`, or `.next`. Do not invent a domain purchase, deploy, or Sanity project — those are Gaurav's steps (README documents them).
 
 ## 10. Code blocks (Gaurav's spec, 2026-12-19)
+
 Code blocks must look standard, professional and eye-catching — like a real editor window, in the blog's warm palette:
+
 - Component: `src/components/CodeBlock.tsx` (client). Props: `code` (required), `language`, `filename`.
 - Dark block (neutral charcoal `#1E1E1E`) in BOTH light and dark themes, rounded-xl, thin border.
 - Top bar: three small dots, then the **language label** on the left (uppercase, letter-spaced, warm amber — e.g. JAVASCRIPT, PYTHON, C++, TEXT), optional filename in mono next to it; **Copy button** on the right.
@@ -204,6 +224,7 @@ Code blocks must look standard, professional and eye-catching — like a real ed
 - Test: open a post with code (e.g. /post/how-ai-chatbots-answer), check the language label, click Copy, confirm "Copied" feedback and clipboard contents; check horizontal scroll at 390px width.
 
 ## 11. Share modal (Gaurav's spec, 2026-12-19)
+
 - Component: `src/components/ShareButton.tsx` (client), used on the post page byline row. Props: `title`, `url` (absolute post URL built from `NEXT_PUBLIC_SITE_URL` + `/post/<slug>` in `post/[slug]/page.tsx`).
 - Behaviour: opens a modal with the standard subtle motion — backdrop fade (`overlay-in`), card fade + slight scale/translate (`dialog-in`), dimmed blurred backdrop. Closes on backdrop click, Esc, and the X button; focus moves to the close button on open, Tab is trapped inside, focus returns to the Share button on close; body scroll locks while open. Reduced-motion is handled by the global CSS block — do not add separate animation that bypasses it.
 - Design: warm off-white card (`bg-paper`, dark: `bg-night-soft`), serif title "Share this post.", post title as subtitle, ruled rows (`divide-rule`), burnt-orange arrows/accents, full-width accent "Copy link" pill at the bottom, post URL shown small underneath. On mobile it docks to the bottom as a sheet (`rounded-t-3xl`).
@@ -213,38 +234,45 @@ Code blocks must look standard, professional and eye-catching — like a real ed
 - Test: open a post, click Share → modal appears; check each option's href contains the encoded absolute URL; click Copy link → "✓ Link copied" and clipboard equals the URL; Esc/backdrop/X all close; Tab stays inside.
 
 ## 12. Theme toggle (Gaurav's spec, 2026-12-19)
+
 - `src/components/ThemeToggle.tsx` is a pill switch (68×44px, `role="switch"`, `aria-checked`): sun icon left, moon icon right, a knob that **slides** left (light) / right (dark) over ~380ms ease-out; the knob's icon cross-fades/rotates 360° as it slides and the track icons dim/rotate. Reduced-motion disables this via the global CSS block.
 - Whole-page colours cross-fade: `globals.css` transitions `background-color, border-color, color, fill, stroke` (0.35s ease) on structural elements — colours only, never layout properties. Careful: elements with their own `transition` utilities (Reveal, link underline, arrow, image zoom) override this where specified; keep it that way.
 - Light default; choice persisted in `localStorage` key `theme`; inline script in `layout.tsx` applies `.dark` before paint (no flash). Do not remove the script or rename the key.
 - Test: toggle both ways — knob slides, page cross-fades (no snap), reload keeps the choice, first visit (cleared storage) is light.
 
 ## 13. Dark theme palette correction (Gaurav, 2026-12-19)
+
 Dark theme is **neutral charcoal, not warm brown/yellow** — the warm version felt like an eye-protection filter. Tokens: `night #181818`, `night-soft #212121`, `cream #F2F2F0`, `cream-soft #A8A8A3`, `rule-dark #333333`. No yellow, brown, or blue tint anywhere in dark mode (backgrounds, modal, toggle track, code block `#1E1E1E`); the **only** colour in dark mode is the burnt-orange accent (plus code syntax amber/orange highlights). Light theme stays warm off-white exactly as approved — do not neutralise the light theme.
 
 ## 14. Post page alignment (Gaurav's correction, 2026-12-19)
+
 The whole post page uses **one content column: `max-w-[740px]`, centred**. Headline, byline/share row, hero image + caption, body text, code blocks, pull-quote, tags, and the Keep Reading section all share the exact same left/right edges. No element may be wider or narrower than the column (the earlier design had hero ~80%, text ~70%, Keep Reading wider — that misalignment is fixed and must not return). Related-post thumbnails sit inside the column. Verify in desktop + mobile screenshots that every edge lines up. (Note: §3's "~65ch" is superseded by this 740px column for the post page.)
 
 ## 15. SEO (Gaurav's spec, 2026-12-19) — one helper, every page
+
 **Rule: no page hand-writes a metadata object.** Every page/post/category calls `createMetadata` from `src/lib/seo.ts`:
+
 ```tsx
 import type { Metadata } from "next";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
-  title: "About",                       // template adds "— Stacked & Sorted"; omit on home
-  description: "Hi, I'm Gaurav…",       // unique per page, ~150 chars
-  path: "/about",                       // canonical path
+  title: "About", // template adds "— Stacked & Sorted"; omit on home
+  description: "Hi, I'm Gaurav…", // unique per page, ~150 chars
+  path: "/about", // canonical path
   // image: "https://…/og.jpg",         // optional; default = generated brand card
   // type: "article", publishedTime, author, tags,   // posts only
   // noIndex: true,                     // rare; default index/follow
 });
 ```
-The helper returns: title (template), description, canonical URL, Open Graph (title/description/url/siteName/locale/type/image 1200×630, plus article:published_time/author/tags for posts), Twitter `summary_large_image` card, robots, RSS alternate. Defaults live in `seo.ts`: `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, fallback `https://sorted.gkp.dev`), `DEFAULT_OG_IMAGE`.
-- **Site URL:** set `NEXT_PUBLIC_SITE_URL` in `.env.local` / Vercel env to the real domain (no trailing slash). Canonicals, OG URLs, sitemap, RSS and share links all derive from it.
+
+The helper returns: title (template), description, canonical URL, Open Graph (title/description/url/siteName/locale/type/image 1200×630, plus article:published_time/author/tags for posts), Twitter `summary_large_image` card, robots, RSS alternate. Defaults live in `seo.ts`: `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_URL` (from `NEXT_PUBLIC_SITE_URL`, fallback `https://sorted.gauravkp.dev`), `DEFAULT_OG_IMAGE`.
+
+- **Site URL:** set `NEXT_PUBLIC_SITE_URL` in `.env.local` / Vercel env to `https://sorted.gauravkp.dev` (no trailing slash). Canonicals, OG URLs, sitemap, RSS and share links all derive from it.
 - **OG image:** site-wide default is generated by `src/app/opengraph-image.tsx` (+ `twitter-image.tsx` copy) — warm off-white card, serif "Stacked & Sorted.", burnt-orange accent, category index. This is what WhatsApp/social show when a page is shared. Post pages override with the post hero image (or Sanity `ogImage`).
 - **Sanity SEO overrides:** post schema has optional `seoTitle`, `seoDescription`, `ogImage`; `generateMetadata` falls back to title/excerpt/mainImage. Keep that fallback chain.
 - **Structured data:** WebSite JSON-LD in `layout.tsx` (with SearchAction); BlogPosting + BreadcrumbList JSON-LD on post pages. Keep both valid JSON.
-- **Also maintained:** `sitemap.ts` (all static pages + categories + posts), `robots.ts` (allow all, disallow `/studio`, sitemap URL), RSS at `/feed.xml`, one `<h1>` per page, semantic landmarks (`header/main/footer/article/nav`), `<time dateTime>` on post dates, meaningful alt text (post title on hero/thumbnails).
+- **Also maintained:** `sitemap.ts` (all static pages + categories + posts), `robots.ts` (allow crawling and provide sitemap URL; Studio is excluded via `noindex` metadata), RSS at `/feed.xml`, one `<h1>` per page, semantic landmarks (`header/main/footer/article/nav`), `<time dateTime>` on post dates, meaningful alt text (post title on hero/thumbnails).
 - **Verify:** `curl -s localhost:3100/post/<slug> | grep -E 'canonical|og:image|twitter:card|application/ld'` and check `<title>`/description are unique per page.
 
 Note: `createMetadata` is the App Router version of Gaurav's own DevBlog Pages Router `<Head>` component pattern (props `title` / `description` / `image` / `canonical` with site defaults, og + twitter summary_large_image + canonical link + favicon). It preserves his prop style and defaults logic — default title "Stacked & Sorted — Trending tech and AI, sorted and explained daily", default description, default OG image, base URL from `NEXT_PUBLIC_SITE_URL` — and adds what his version lacked: `og:url`, `twitter:description`, article OG fields for posts, and favicon via metadata (`src/app/icon.tsx` generated "S." mark). `canonical` is accepted as an alias prop for `path`.
