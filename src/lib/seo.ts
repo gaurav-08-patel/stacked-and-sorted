@@ -90,6 +90,9 @@ export function createMetadata({
       images: [image],
     },
     icons: { icon: "/icon", apple: "/icon" },
+    verification: {
+      google: "zdxF1JQ71RCcoVG5XHkPp9DNu-AWjXU7GkwrPRUBHCQ",
+    },
     robots: noIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
