@@ -17,7 +17,9 @@ export default defineType({
     defineField({ name: "featured", title: "Featured on home", type: "boolean", initialValue: false }),
     defineField({ name: "body", title: "Body", type: "array", of: [
       { type: "block" },
-      { type: "image", options: { hotspot: true } },
+      { type: "image", options: { hotspot: true }, fields: [
+        { name: "alt", title: "Alt text", type: "string" },
+        { name: "caption", title: "Caption", type: "string" } ] },
       { type: "object", name: "codeBlock", title: "Code block", fields: [
         { name: "language", title: "Language", type: "string", initialValue: "text", options: { list: ["javascript","typescript","python","cpp","java","bash","html","css","json","groq","sql","text"].map((v) => ({ title: v, value: v })) } }, { name: "filename", type: "string" }, { name: "code", type: "text" } ] },
       { type: "object", name: "pullQuote", title: "Pull quote", fields: [

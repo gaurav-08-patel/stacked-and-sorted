@@ -38,7 +38,9 @@ const postFields = `title, "slug": slug.current, excerpt, "category": category->
   "mainImageLqip": mainImage.asset->metadata.lqip,
   "ogImageSource": ogImage{ asset, crop, hotspot },
   featured, seoTitle, seoDescription,
-  "body": body[]{ _type == "block" => { "type": select(style in ["h2", "h3"] => "heading", "paragraph"), "text": pt::text(@) },
+  "body": body[]{ _type == "block" && defined(listItem) => { "type": "list", "ordered": listItem == "number", "items": [pt::text(@)] },
+    _type == "block" => { "type": select(style in ["h2", "h3"] => "heading", "paragraph"), "text": pt::text(@) },
+    _type == "image" => { "type": "image", "src": asset->url, alt, caption },
     _type == "codeBlock" => { "type": "code", language, filename, code },
     _type == "pullQuote" => { "type": "quote", text, attribution } }`;
 

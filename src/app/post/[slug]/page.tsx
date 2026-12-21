@@ -48,6 +48,23 @@ export default async function PostPage({
       all.filter((p) => p.slug !== post.slug && p.category !== post.category),
     )
     .slice(0, 2);
+  // Sanity stores each list item as its own block; merge consecutive
+  // list blocks of the same kind into one list for proper rendering.
+  const bodyBlocks: typeof post.body = [];
+  for (const block of post.body) {
+    const prev = bodyBlocks[bodyBlocks.length - 1];
+    if (
+      block.type === "list" &&
+      prev?.type === "list" &&
+      Boolean(prev.ordered) === Boolean(block.ordered)
+    ) {
+      prev.items.push(...block.items);
+    } else if (block.type === "list") {
+      bodyBlocks.push({ ...block, items: [...block.items] });
+    } else {
+      bodyBlocks.push(block);
+    }
+  }
   const base = SITE_URL;
   const jsonLd = [
     {
@@ -147,7 +164,7 @@ export default async function PostPage({
           )}
         </div>
         <div className="mt-8 text-[17px] leading-[1.75]">
-          {post.body.map((block, i) => {
+          {bodyBlocks.map((block, i) => {
             if (block.type === "heading")
               return (
                 <h2 key={i} className="mt-10 font-serif text-3xl font-semibold">
@@ -179,17 +196,41 @@ export default async function PostPage({
                   </blockquote>
                 </Reveal>
               );
+            if (block.type === "list") {
+              const ListTag = block.ordered ? "ol" : "ul";
+              return (
+                <ListTag
+                  key={i}
+                  className={`mt-5 space-y-2 pl-6 marker:font-semibold marker:text-accent ${
+                    block.ordered ? "list-decimal" : "list-disc"
+                  }`}
+                >
+                  {block.items.map((item, j) => (
+                    <li key={j} className="pl-1">
+                      {item}
+                    </li>
+                  ))}
+                </ListTag>
+              );
+            }
             if (block.type === "image")
               return (
                 <Reveal key={i}>
-                  <ShimmerImage
-                    src={block.src}
-                    alt=""
-                    width={1100}
-                    height={650}
-                    sizes="(max-width: 800px) calc(100vw - 40px), 740px"
-                    className="my-8 w-full rounded-2xl object-cover"
-                  />
+                  <figure className="my-8">
+                    <ShimmerImage
+                      src={block.src}
+                      alt={block.alt ?? ""}
+                      width={1100}
+                      height={650}
+                      sizes="(max-width: 800px) calc(100vw - 40px), 740px"
+                      className="w-full rounded-2xl object-cover"
+                    />
+                    {block.caption && (
+                      <figcaption className="mt-3 text-sm text-ink-soft dark:text-cream-soft">
+                        {block.caption}
+                      </figcaption>
+                    )}
+                  </figure>
                 </Reveal>
               );
             return (
