@@ -238,7 +238,7 @@ export default async function PostPage({
               return (
                 <Reveal key={i}>
                   <figure className="my-8">
-                    <div className="aspect-video w-full overflow-hidden rounded-2xl">
+                    <div className="aspect-video w-full overflow-hidden rounded-2xl border border-rule bg-paper-soft shadow-sm dark:border-rule-dark dark:bg-night-soft">
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${match[1]}`}
                         title={block.caption ?? "YouTube video"}
