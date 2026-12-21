@@ -232,6 +232,31 @@ export default async function PostPage({
                 </ListTag>
               );
             }
+            if (block.type === "youtube") {
+              const match = block.url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+              if (!match) return null;
+              return (
+                <Reveal key={i}>
+                  <figure className="my-8">
+                    <div className="aspect-video w-full overflow-hidden rounded-2xl">
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${match[1]}`}
+                        title={block.caption ?? "YouTube video"}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                    {block.caption && (
+                      <figcaption className="mt-3 text-sm text-ink-soft dark:text-cream-soft">
+                        {block.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </Reveal>
+              );
+            }
             if (block.type === "image")
               return (
                 <Reveal key={i}>

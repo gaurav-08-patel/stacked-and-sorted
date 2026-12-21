@@ -23,6 +23,9 @@ export default defineType({
         { name: "caption", title: "Caption", type: "string" } ] },
       { type: "object", name: "codeBlock", title: "Code block", fields: [
         { name: "language", title: "Language", type: "string", initialValue: "text", options: { list: ["javascript","typescript","python","cpp","java","bash","html","css","json","groq","sql","text"].map((v) => ({ title: v, value: v })) } }, { name: "filename", type: "string" }, { name: "code", type: "text" } ] },
+      { type: "object", name: "youtube", title: "YouTube video", fields: [
+        { name: "url", title: "YouTube URL", type: "url" },
+        { name: "caption", title: "Caption", type: "string" } ] },
       { type: "object", name: "pullQuote", title: "Pull quote", fields: [
         { name: "text", type: "text" }, { name: "attribution", type: "string" } ] },
     ]}),
