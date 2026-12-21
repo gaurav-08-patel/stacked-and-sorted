@@ -11,6 +11,25 @@ import { createMetadata, SITE_URL } from "@/lib/seo";
 import ShimmerImage from "@/components/ShimmerImage";
 
 export const revalidate = 3600;
+
+// Turn plain URLs written in post text into real clickable links.
+function linkify(text: string) {
+  return text.split(/(https?:\/\/[^\s)]+)/g).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all font-medium text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:decoration-accent"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
 export async function generateStaticParams() {
   const posts = await getPosts();
   return posts.map((p) => ({ slug: p.slug }));
@@ -119,7 +138,7 @@ export default async function PostPage({
           {categoryTitle(post.category)}
         </p>
         <h1
-          className="fade-up mt-3 font-serif text-[40px] leading-[1.1] font-semibold tracking-tight sm:text-[54px]"
+          className="fade-up mt-3 font-serif text-[30px] leading-[1.15] font-semibold tracking-tight min-[420px]:text-[36px] sm:text-[54px] sm:leading-[1.1]"
           style={{ animationDelay: "80ms" }}
         >
           {post.title}
@@ -163,11 +182,11 @@ export default async function PostPage({
             </p>
           )}
         </div>
-        <div className="mt-8 text-[17px] leading-[1.75]">
+        <div className="mt-8 text-[15.5px] leading-[1.7] sm:text-[17px] sm:leading-[1.75]">
           {bodyBlocks.map((block, i) => {
             if (block.type === "heading")
               return (
-                <h2 key={i} className="mt-10 font-serif text-3xl font-semibold">
+                <h2 key={i} className="mt-10 font-serif text-[24px] font-semibold leading-snug sm:text-3xl">
                   {block.text}
                 </h2>
               );
@@ -207,7 +226,7 @@ export default async function PostPage({
                 >
                   {block.items.map((item, j) => (
                     <li key={j} className="pl-1">
-                      {item}
+                      {linkify(item)}
                     </li>
                   ))}
                 </ListTag>
@@ -235,7 +254,7 @@ export default async function PostPage({
               );
             return (
               <p key={i} className="mt-5">
-                {block.text}
+                {linkify(block.text)}
               </p>
             );
           })}
