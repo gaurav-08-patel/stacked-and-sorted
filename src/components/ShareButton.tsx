@@ -40,12 +40,12 @@ export default function ShareButton({ title, url }: { title: string; url: string
 
   const enc = encodeURIComponent;
   const options = [
-    { name: "WhatsApp", href: `https://wa.me/?text=${enc(`${title} — ${url}`)}` },
-    { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
-    { name: "X (Twitter)", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}` },
-    { name: "Telegram", href: `https://t.me/share/url?url=${enc(url)}&text=${enc(title)}` },
-    { name: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
-    { name: "Email", href: `mailto:?subject=${enc(title)}&body=${enc(`I thought you'd like this post from Stacked & Sorted:\n\n${title}\n${url}`)}` },
+    { name: "WhatsApp", icon: "/social-icons/whatsapp.svg", href: `https://wa.me/?text=${enc(`${title} — ${url}`)}` },
+    { name: "Facebook", icon: "/social-icons/facebook.svg", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
+    { name: "X (Twitter)", icon: "/social-icons/x.svg", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}` },
+    { name: "Telegram", icon: "/social-icons/telegram.svg", href: `https://t.me/share/url?url=${enc(url)}&text=${enc(title)}` },
+    { name: "LinkedIn", icon: "/social-icons/linkedin.svg", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
+    { name: "Email", icon: "/social-icons/email.svg", href: `mailto:?subject=${enc(title)}&body=${enc(`I thought you'd like this post from Stacked & Sorted:\n\n${title}\n${url}`)}` },
   ];
 
   const copyLink = async () => {
@@ -97,17 +97,29 @@ export default function ShareButton({ title, url }: { title: string; url: string
             <div className="mt-4 divide-y divide-rule border-y border-rule dark:divide-rule-dark dark:border-rule-dark">
               {options.map((o) => (
                 <a key={o.name} href={o.href} target="_blank" rel="noopener noreferrer" className={rowClass}>
-                  <span>{o.name}</span>
+                  <span className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={o.icon} alt="" aria-hidden width={24} height={24} className={`h-6 w-6 shrink-0 ${o.name.startsWith("X ") ? "dark:invert" : ""}`} />
+                    {o.name}
+                  </span>
                   <span className="arrow-nudge text-accent" aria-hidden>→</span>
                 </a>
               ))}
               <button onClick={copyLink} className={rowClass} aria-live="polite">
-                <span>Instagram <span className="text-sm text-ink-soft dark:text-cream-soft">(copy link, paste in app)</span></span>
+                <span className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/social-icons/instagram.svg" alt="" aria-hidden width={24} height={24} className="h-6 w-6 shrink-0" />
+                  <span>Instagram <span className="text-sm text-ink-soft dark:text-cream-soft">(copy link, paste in app)</span></span>
+                </span>
                 <span className="text-sm font-medium text-accent">{copied ? "✓ Copied" : "Copy"}</span>
               </button>
               {canNativeShare && (
                 <button onClick={nativeShare} className={rowClass}>
-                  <span>More options…</span>
+                  <span className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/social-icons/more.svg" alt="" aria-hidden width={24} height={24} className="h-6 w-6 shrink-0" />
+                    More options…
+                  </span>
                   <span className="arrow-nudge text-accent" aria-hidden>→</span>
                 </button>
               )}
