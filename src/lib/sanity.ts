@@ -1,16 +1,30 @@
 import { createClient } from "@sanity/client";
-import { posts as samplePosts, categories as sampleCategories, type Post, type Category, type Block } from "./data";
+import {
+  posts as samplePosts,
+  categories as sampleCategories,
+  type Post,
+  type Category,
+  type Block,
+} from "./data";
+import { sanityImageUrl, type SanityImageSource } from "./sanityImage";
 
 export const sanityProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-export const sanityDataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
-export const sanityApiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2024-12-01";
+export const sanityDataset =
+  process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+export const sanityApiVersion =
+  process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2024-12-01";
 export const sanityConfigured = Boolean(sanityProjectId);
 
 export const sanityClient = sanityConfigured
-  ? createClient({ projectId: sanityProjectId, dataset: sanityDataset, apiVersion: sanityApiVersion, useCdn: true })
+  ? createClient({
+      projectId: sanityProjectId,
+      dataset: sanityDataset,
+      apiVersion: sanityApiVersion,
+      useCdn: true,
+    })
   : null;
 
-function estimateReadingTime(post: Post): number {
+function estimateReadingTime(post: Pick<Post, "body">): number {
   const words = (post.body ?? []).reduce((total, block) => {
     if (!("text" in block) || !block.text) return total;
     return total + block.text.trim().split(/\s+/).filter(Boolean).length;
@@ -19,26 +33,57 @@ function estimateReadingTime(post: Post): number {
 }
 
 const postFields = `title, "slug": slug.current, excerpt, "category": category->slug.current,
-  tags, publishedAt, readingTime, "image": mainImage.asset->url, featured, seoTitle, seoDescription, "ogImage": ogImage.asset->url,
+  tags, publishedAt, readingTime,
+  "mainImageSource": mainImage{ asset, crop, hotspot },
+  "mainImageLqip": mainImage.asset->metadata.lqip,
+  "ogImageSource": ogImage{ asset, crop, hotspot },
+  featured, seoTitle, seoDescription,
   "body": body[]{ _type == "block" => { "type": "paragraph", "text": pt::text(@) },
     _type == "codeBlock" => { "type": "code", language, filename, code },
     _type == "pullQuote" => { "type": "quote", text, attribution } }`;
 
+type SanityPostProjection = Omit<
+  Post,
+  "image" | "imageSource" | "imageLqip" | "ogImage"
+> & {
+  mainImageSource?: SanityImageSource | null;
+  mainImageLqip?: string;
+  ogImageSource?: SanityImageSource | null;
+};
+
 export async function getPosts(): Promise<Post[]> {
   if (!sanityClient) return samplePosts;
   try {
-    const result = await sanityClient.fetch<Post[]>(
-      `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){ ${postFields} }`
+    const result = await sanityClient.fetch<SanityPostProjection[]>(
+      `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){ ${postFields} }`,
     );
     return result?.length
-      ? result.map((post) => ({
-          ...post,
-          readingTime: typeof post.readingTime === "number" && Number.isFinite(post.readingTime)
-            ? post.readingTime
-            : estimateReadingTime(post),
-        }))
+      ? result.map(
+          ({ mainImageSource, mainImageLqip, ogImageSource, ...post }) => {
+            const readingTime =
+              typeof post.readingTime === "number" &&
+              Number.isFinite(post.readingTime)
+                ? post.readingTime
+                : estimateReadingTime(post);
+            const mappedPost: Post = {
+              ...post,
+              image: mainImageSource
+                ? sanityImageUrl(mainImageSource, 1600)
+                : "",
+              imageSource: mainImageSource ?? undefined,
+              imageLqip: mainImageLqip,
+              ogImage: ogImageSource
+                ? sanityImageUrl(ogImageSource, 1600)
+                : undefined,
+              readingTime,
+            };
+            return mappedPost;
+          },
+        )
       : samplePosts;
-  } catch { return samplePosts; }
+  } catch {
+    return samplePosts;
+  }
 }
 
 export async function getPost(slug: string): Promise<Post | undefined> {
@@ -50,13 +95,16 @@ export async function getCategories(): Promise<Category[]> {
   if (!sanityClient) return sampleCategories;
   try {
     const result = await sanityClient.fetch<Category[]>(
-      `*[_type == "category"] | order(title asc){ title, "slug": slug.current, description }`
+      `*[_type == "category"] | order(title asc){ title, "slug": slug.current, description }`,
     );
     return result?.length ? result : sampleCategories;
-  } catch { return sampleCategories; }
+  } catch {
+    return sampleCategories;
+  }
 }
 
 export function categoryTitle(slug: string): string {
   return sampleCategories.find((c) => c.slug === slug)?.title ?? slug;
 }
-export type { Post, Category, Block };
+export { sanityImageUrl };
+export type { Post, Category, Block, SanityImageSource };
