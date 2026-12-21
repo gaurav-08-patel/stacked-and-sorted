@@ -16,7 +16,7 @@ export default function Header({ posts, categories }: { posts: SearchPost[]; cat
   const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href) || (href === "/categories" && pathname.startsWith("/category"));
   return (
     <header className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-      <div className="flex items-center justify-between gap-4 py-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 py-5 md:flex-nowrap">
         <Link href="/" className="whitespace-nowrap font-serif text-[21px] font-semibold tracking-tight sm:text-[32px]">
           Stacked &amp; Sorted<span className="text-accent">.</span>
         </Link>

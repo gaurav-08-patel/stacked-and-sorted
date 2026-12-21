@@ -2,20 +2,70 @@ import Link from "next/link";
 import { categories } from "@/lib/data";
 export default function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-      <div className="mt-16 flex flex-col gap-4 border-t border-rule py-8 dark:border-rule-dark sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <Link href="/" className="font-serif text-xl font-semibold">Stacked &amp; Sorted<span className="text-accent">.</span></Link>
-          <span className="text-sm text-ink-soft dark:text-cream-soft">© 2026 Stacked &amp; Sorted</span>
+    <footer className="mx-auto mt-16 w-full max-w-[1200px] px-5 pb-8 sm:px-8 sm:pb-10">
+      <div className="grid gap-8 border-t border-rule py-8 dark:border-rule-dark sm:grid-cols-[1.4fr_1fr_1fr] sm:gap-10 sm:py-10">
+        <div>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center font-serif text-xl font-semibold sm:text-2xl"
+          >
+            Stacked &amp; Sorted<span className="text-accent">.</span>
+          </Link>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
+            The internet, stacked and sorted for you.
+          </p>
         </div>
-        <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Footer">
-          {categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} className="link-underline">{c.title}</Link>)}
-          <span aria-hidden className="text-ink-soft">·</span>
-          <Link href="/privacy" className="link-underline">Privacy</Link>
-          <span aria-hidden className="text-ink-soft">·</span>
-          <Link href="/contact" className="link-underline">Contact</Link>
+        <nav aria-label="Footer categories">
+          <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft dark:text-cream-soft">
+            Categories
+          </h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-1">
+            {categories.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  href={`/category/${category.slug}`}
+                  className="link-underline flex min-h-11 items-center text-sm"
+                >
+                  {category.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <a href="#top" className="text-sm">Back to top ↑</a>
+        <nav aria-label="More links">
+          <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft dark:text-cream-soft">
+            More
+          </h2>
+          <ul>
+            <li>
+              <Link
+                href="/privacy"
+                className="link-underline flex min-h-11 items-center text-sm"
+              >
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="link-underline flex min-h-11 items-center text-sm"
+              >
+                Contact
+              </Link>
+            </li>
+            <li>
+              <a
+                href="#top"
+                className="link-underline flex min-h-11 items-center text-sm"
+              >
+                Back to top ↑
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t border-rule pt-5 text-sm text-ink-soft dark:border-rule-dark dark:text-cream-soft">
+        © 2026 Stacked &amp; Sorted
       </div>
     </footer>
   );

@@ -97,12 +97,12 @@ export default function SearchOverlay({
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="dialog-in max-h-[calc(100dvh-7rem)] w-full max-w-xl overflow-y-auto rounded-2xl border border-rule bg-paper p-6 shadow-2xl dark:border-rule-dark dark:bg-night-soft"
+        className="dialog-in max-h-[calc(100dvh-7rem)] w-full max-w-xl overflow-y-auto rounded-2xl border border-rule bg-paper p-5 shadow-2xl dark:border-rule-dark dark:bg-night-soft sm:p-6"
       >
         <p className="font-serif text-2xl">
           Search the stack<span className="text-accent">.</span>
         </p>
-        <div className="mt-4 flex overflow-hidden rounded-xl border border-rule dark:border-rule-dark">
+        <div className="mt-4 flex min-w-0 overflow-hidden rounded-xl border border-rule dark:border-rule-dark">
           <input
             ref={inputRef}
             value={q}
@@ -117,11 +117,11 @@ export default function SearchOverlay({
             aria-expanded="true"
             aria-controls="search-suggestions"
             aria-activedescendant={`search-suggestion-${activeIndex}`}
-            className="min-h-11 flex-1 bg-transparent px-4 py-3 outline-none placeholder:text-ink-soft/60 dark:placeholder:text-cream-soft/60"
+            className="min-h-11 min-w-0 flex-1 bg-transparent px-3 py-3 outline-none placeholder:text-ink-soft/60 dark:placeholder:text-cream-soft/60 sm:px-4"
           />
           <button
             type="submit"
-            className="min-h-11 bg-accent px-5 font-medium text-paper transition-opacity hover:opacity-90"
+            className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap bg-accent px-4 text-sm font-medium text-paper transition-opacity hover:opacity-90 sm:px-5 sm:text-base"
           >
             Search →
           </button>

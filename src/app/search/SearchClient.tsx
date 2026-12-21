@@ -48,8 +48,12 @@ export default function SearchClient({
         className="fade-up mt-8 flex overflow-hidden rounded-2xl border border-rule bg-paper-soft/50 dark:border-rule-dark dark:bg-night-soft"
         style={{ animationDelay: "220ms" }}
       >
-        <span className="flex items-center pl-5 text-ink-soft" aria-hidden>
+        <span
+          className="flex shrink-0 items-center pl-3 text-ink-soft sm:pl-5"
+          aria-hidden
+        >
           <svg
+            className="shrink-0"
             width="20"
             height="20"
             viewBox="0 0 24 24"
@@ -66,21 +70,21 @@ export default function SearchClient({
           onChange={(e) => setQ(e.target.value)}
           placeholder="free AI tools"
           aria-label="Search posts"
-          className="min-h-14 flex-1 bg-transparent px-4 text-lg outline-none placeholder:text-ink-soft/60"
+          className="min-h-14 min-w-0 flex-1 bg-transparent px-3 text-base outline-none placeholder:text-ink-soft/60 sm:px-4 sm:text-lg"
         />
         {q && (
           <button
             type="button"
             onClick={() => setQ("")}
             aria-label="Clear search"
-            className="px-3 text-ink-soft"
+            className="shrink-0 px-2 text-ink-soft sm:px-3"
           >
             ✕
           </button>
         )}
         <button
           type="submit"
-          className="bg-accent px-6 font-medium text-paper transition-opacity hover:opacity-90"
+          className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap bg-accent px-4 text-sm font-medium text-paper transition-opacity hover:opacity-90 sm:px-6 sm:text-base"
         >
           Search →
         </button>
