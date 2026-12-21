@@ -203,8 +203,8 @@ export default async function PostPage({
             if (block.type === "quote")
               return (
                 <Reveal key={i}>
-                  <blockquote className="my-10 border-l-[3px] border-accent pl-5">
-                    <p className="font-serif text-2xl italic leading-snug">
+                  <blockquote className="my-10 rounded-2xl border border-rule border-l-4 border-l-accent bg-paper-soft px-6 py-6 shadow-sm dark:border-rule-dark dark:border-l-accent dark:bg-night-soft">
+                    <p className="font-serif text-2xl font-semibold leading-snug text-ink dark:text-cream">
                       {block.text}
                     </p>
                     {block.attribution && (
