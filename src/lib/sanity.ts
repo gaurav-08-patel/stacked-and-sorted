@@ -10,6 +10,14 @@ export const sanityClient = sanityConfigured
   ? createClient({ projectId: sanityProjectId, dataset: sanityDataset, apiVersion: sanityApiVersion, useCdn: true })
   : null;
 
+function estimateReadingTime(post: Post): number {
+  const words = (post.body ?? []).reduce((total, block) => {
+    if (!("text" in block) || !block.text) return total;
+    return total + block.text.trim().split(/\s+/).filter(Boolean).length;
+  }, 0);
+  return Math.max(1, Math.ceil(words / 200));
+}
+
 const postFields = `title, "slug": slug.current, excerpt, "category": category->slug.current,
   tags, publishedAt, readingTime, "image": mainImage.asset->url, featured, seoTitle, seoDescription, "ogImage": ogImage.asset->url,
   "body": body[]{ _type == "block" => { "type": "paragraph", "text": pt::text(@) },
@@ -22,7 +30,14 @@ export async function getPosts(): Promise<Post[]> {
     const result = await sanityClient.fetch<Post[]>(
       `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){ ${postFields} }`
     );
-    return result?.length ? result : samplePosts;
+    return result?.length
+      ? result.map((post) => ({
+          ...post,
+          readingTime: typeof post.readingTime === "number" && Number.isFinite(post.readingTime)
+            ? post.readingTime
+            : estimateReadingTime(post),
+        }))
+      : samplePosts;
   } catch { return samplePosts; }
 }
 

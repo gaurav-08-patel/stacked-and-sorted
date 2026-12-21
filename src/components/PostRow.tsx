@@ -3,8 +3,16 @@ import Link from "next/link";
 import type { Post } from "@/lib/data";
 import { categoryTitle } from "@/lib/sanity";
 
-export function formatDate(iso: string) {
-  return new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+export function formatDate(iso?: string | null) {
+  if (!iso) return "";
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(iso);
+  const date = new Date(dateOnly ? `${iso}T00:00:00` : iso);
+  if (!Number.isFinite(date.getTime())) return "";
+  if (dateOnly) {
+    const [year, month, day] = iso.split("-").map(Number);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return "";
+  }
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 export function Meta({ post }: { post: Post }) {
   return (
