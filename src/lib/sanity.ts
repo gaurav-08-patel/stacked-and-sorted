@@ -35,7 +35,7 @@ function estimateReadingTime(post: Pick<Post, "body">): number {
 const postFields = `title, "slug": slug.current, excerpt, "category": category->slug.current,
   tags, publishedAt, readingTime,
   "mainImageSource": mainImage{ asset, crop, hotspot },
-  "mainImageLqip": mainImage.asset->metadata.lqip,
+  "mainImageLqip": mainImage.asset->metadata.lqip, "imageAlt": mainImage.alt,
   "ogImageSource": ogImage{ asset, crop, hotspot },
   featured, seoTitle, seoDescription,
   "body": body[]{ _type == "block" && defined(listItem) => { "type": "list", "ordered": listItem == "number", "items": [pt::text(@)] },

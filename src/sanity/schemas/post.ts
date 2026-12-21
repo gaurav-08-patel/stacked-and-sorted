@@ -8,7 +8,8 @@ export default defineType({
     defineField({ name: "category", title: "Category", type: "reference", to: [{ type: "category" }], validation: (r) => r.required() }),
     defineField({ name: "tags", title: "Tags", type: "array", of: [{ type: "string" }], options: { layout: "tags" } }),
     defineField({ name: "author", title: "Author", type: "reference", to: [{ type: "author" }] }),
-    defineField({ name: "mainImage", title: "Main image", type: "image", options: { hotspot: true } }),
+    defineField({ name: "mainImage", title: "Main image", type: "image", options: { hotspot: true }, fields: [
+      { name: "alt", title: "Alt text", type: "string" } ] }),
     defineField({ name: "publishedAt", title: "Published at", type: "datetime" }),
     defineField({ name: "readingTime", title: "Reading time (minutes)", type: "number" }),
     defineField({ name: "seoTitle", title: "SEO title (optional override)", type: "string" }),

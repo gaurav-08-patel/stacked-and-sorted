@@ -18,6 +18,7 @@ export type Post = {
   readingTime: number;
   image: string;
   imageCaption?: string;
+  imageAlt?: string;
   featured?: boolean;
   body: Block[];
   imageSource?: SanityImageSource;

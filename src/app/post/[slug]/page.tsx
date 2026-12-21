@@ -148,7 +148,7 @@ export default async function PostPage({
           <ShimmerImage
             src={post.image}
             sanitySource={post.imageSource}
-            alt={post.title}
+            alt={post.imageAlt || post.title}
             width={1200}
             height={700}
             priority
