@@ -94,13 +94,13 @@ export default function SearchClient({
           {results.length} result{results.length === 1 ? "" : "s"}
           {q.trim() ? <> for &ldquo;{q.trim()}&rdquo;</> : ""}
         </p>
-        <div className="flex flex-wrap items-center gap-1 text-[15px]">
+        <div className="-mx-1 flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto px-1 text-[15px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[{ slug: "all", title: "All" }, ...categories].map((c, i) => (
-            <span key={c.slug} className="flex items-center">
+            <span key={c.slug} className="flex shrink-0 items-center">
               {i > 0 && <span className="mx-2 text-ink-soft">·</span>}
               <button
                 onClick={() => setCat(c.slug)}
-                className={`flex min-h-11 items-center px-1 ${cat === c.slug ? "border-b-2 border-accent font-medium" : "text-ink-soft dark:text-cream-soft"}`}
+                className={`flex min-h-11 items-center whitespace-nowrap px-1 ${cat === c.slug ? "border-b-2 border-accent font-medium" : "text-ink-soft dark:text-cream-soft"}`}
               >
                 {c.title}
               </button>
