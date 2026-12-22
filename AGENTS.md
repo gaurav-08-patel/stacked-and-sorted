@@ -7,7 +7,7 @@ You are editing **Stacked & Sorted**, Gaurav Kumar Patel's daily blog. Read this
 - A daily blog: **trending tech and AI, explained clearly every day**, for students and curious readers who find posts via Google search.
 - Author: Gaurav Kumar Patel — CS student from Nepal, studying in Chennai, India. Builds web apps, learns DevOps, tests AI tools on a student budget.
 - Tagline: "The internet, stacked and sorted for you." Supporting line: "Trending tech and AI, explained clearly every day. No noise, just the useful parts."
-- Content pillars (categories): **AI Tools**, **Tech Explained**, **Trending**. More categories may be added later in Sanity with zero code.
+- Content pillars (categories): **AI Tools**, **Tech Explained**, **Trending**, **How-To Guides** (added 23 Dec 2026). More categories may be added later in Sanity with zero code.
 - Readers only read. **There are no reader accounts, logins, comments, or dashboards — do not add them** unless Gaurav explicitly asks.
 - Long-term goal includes Google AdSense once traffic grows, so keep About/Privacy/Contact pages, clean ad-friendly layout, and strong SEO. The site is meant to live at `sorted.gauravkp.dev`.
 

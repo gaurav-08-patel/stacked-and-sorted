@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/seo";
 import { getCategories, getPosts } from "@/lib/sanity";
 import PostRow from "@/components/PostRow";
 import Reveal from "@/components/Reveal";
-export const metadata: Metadata = createMetadata({ title: "Categories", description: "Browse Stacked & Sorted by topic: AI Tools, Tech Explained and Trending.", path: "/categories" });
+export const metadata: Metadata = createMetadata({ title: "Categories", description: "Browse Stacked & Sorted by topic: AI Tools, Tech Explained, Trending and How-To Guides.", path: "/categories" });
 export const revalidate = 3600;
 export default async function CategoriesPage() {
   const [categories, posts] = await Promise.all([getCategories(), getPosts()]);

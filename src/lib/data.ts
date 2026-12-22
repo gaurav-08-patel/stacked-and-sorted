@@ -48,6 +48,12 @@ export const categories: Category[] = [
     description:
       "What everyone is searching and talking about this week, explained.",
   },
+  {
+    title: "How-To Guides",
+    slug: "how-to-guides",
+    description:
+      "Step-by-step guides to set things up and get them working, without the confusion.",
+  },
 ];
 
 const img = (id: string) =>

@@ -20,6 +20,7 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", gap: "10px" }}><span style={{ color: "#C7501F" }}>01</span><span>AI TOOLS</span></div>
           <div style={{ display: "flex", gap: "10px" }}><span style={{ color: "#C7501F" }}>02</span><span>TECH EXPLAINED</span></div>
           <div style={{ display: "flex", gap: "10px" }}><span style={{ color: "#C7501F" }}>03</span><span>TRENDING</span></div>
+          <div style={{ display: "flex", gap: "10px" }}><span style={{ color: "#C7501F" }}>04</span><span>HOW-TO GUIDES</span></div>
         </div>
       </div>
     ),
