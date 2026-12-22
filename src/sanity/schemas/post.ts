@@ -20,7 +20,8 @@ export default defineType({
       { type: "block" },
       { type: "image", options: { hotspot: true }, fields: [
         { name: "alt", title: "Alt text", type: "string" },
-        { name: "caption", title: "Caption", type: "string" } ] },
+        { name: "caption", title: "Caption", type: "string" },
+        { name: "preview", title: "Enlargeable preview (charts, graphs, readable images)", type: "boolean", initialValue: false, description: "ON for charts/graphs/images with text to read: readers can tap to enlarge, zoom and download. OFF for normal context images." } ] },
       { type: "codeBlock" },
       { type: "youtube" },
       { type: "pullQuote" },

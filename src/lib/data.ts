@@ -7,7 +7,7 @@ export type Block =
   | { type: "code"; language: string; filename?: string; code: string }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "image"; src: string; alt?: string; caption?: string }
+  | { type: "image"; src: string; alt?: string; caption?: string; preview?: boolean }
   | { type: "youtube"; url: string; caption?: string };
 export type Post = {
   title: string;

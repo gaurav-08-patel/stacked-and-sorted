@@ -9,6 +9,7 @@ import Reveal from "@/components/Reveal";
 import ShareButton from "@/components/ShareButton";
 import { createMetadata, SITE_URL } from "@/lib/seo";
 import ShimmerImage from "@/components/ShimmerImage";
+import PreviewImage from "@/components/PreviewImage";
 
 export const revalidate = 3600;
 
@@ -257,7 +258,20 @@ export default async function PostPage({
                 </Reveal>
               );
             }
-            if (block.type === "image")
+            if (block.type === "image") {
+              // Charts/graphs/readable images enlarge in a preview window.
+              // Studio toggle wins; alt/caption keywords auto-detect older posts.
+              const enlargeable =
+                block.preview ??
+                /chart|graph|benchmark|safeguards|diagram|table/i.test(
+                  `${block.alt ?? ""} ${block.caption ?? ""}`,
+                );
+              if (enlargeable)
+                return (
+                  <Reveal key={i}>
+                    <PreviewImage src={block.src} alt={block.alt ?? ""} caption={block.caption} />
+                  </Reveal>
+                );
               return (
                 <Reveal key={i}>
                   <figure className="my-8">
@@ -277,6 +291,7 @@ export default async function PostPage({
                   </figure>
                 </Reveal>
               );
+            }
             return (
               <p key={i} className="mt-5">
                 {linkify(block.text)}
