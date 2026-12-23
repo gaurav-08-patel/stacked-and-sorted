@@ -110,7 +110,7 @@ export default async function Home() {
               <div className="mt-5">
                 <Meta post={featured} />
               </div>
-              <h3 className="mt-2 font-serif text-[34px] leading-tight font-semibold">
+              <h3 className="mt-2 font-serif text-[22px] leading-snug font-semibold sm:text-[34px] sm:leading-tight">
                 <Link href={`/post/${featured.slug}`}>
                   <span className="link-underline">{featured.title}</span>
                 </Link>

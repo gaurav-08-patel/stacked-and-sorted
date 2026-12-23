@@ -27,10 +27,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       </p>
       <h1 className="fade-up mt-4 font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]" style={{ animationDelay: "80ms" }}>{cat.title}</h1>
       <p className="fade-up mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft dark:text-cream-soft" style={{ animationDelay: "160ms" }}>{cat.description}</p>
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className="-mx-5 mt-8 flex flex-nowrap gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
         {categories.map((c) => (
           <Link key={c.slug} href={`/category/${c.slug}`}
-            className={`flex min-h-11 items-center rounded-full border px-4 text-sm ${c.slug === slug ? "border-accent text-accent" : "border-rule dark:border-rule-dark"}`}>{c.title}</Link>
+            className={`flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm whitespace-nowrap ${c.slug === slug ? "border-accent text-accent" : "border-rule dark:border-rule-dark"}`}>{c.title}</Link>
         ))}
       </div>
       <div className="mt-8 divide-y divide-rule border-t border-rule dark:divide-rule-dark dark:border-rule-dark">
