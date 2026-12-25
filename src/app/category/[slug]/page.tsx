@@ -6,6 +6,7 @@ import PostRow from "@/components/PostRow";
 import Reveal from "@/components/Reveal";
 import { createMetadata } from "@/lib/seo";
 export const revalidate = 3600;
+const PAGE_SIZE = 9;
 export async function generateStaticParams() {
   return (await getCategories()).map((c) => ({ slug: c.slug }));
 }
@@ -14,12 +15,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cat = (await getCategories()).find((c) => c.slug === slug);
   return cat ? createMetadata({ title: cat.title, description: cat.description, path: `/category/${cat.slug}` }) : {};
 }
-export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ page?: string }> }) {
   const slug = (await params).slug;
   const [categories, posts] = await Promise.all([getCategories(), getPosts()]);
   const cat = categories.find((c) => c.slug === slug);
   if (!cat) notFound();
-  const list = posts.filter((p) => p.category === slug);
+  const all = posts.filter((p) => p.category === slug);
+  const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+  const requested = Number.parseInt((await searchParams).page ?? "1", 10);
+  const page = Number.isNaN(requested) ? 1 : Math.min(Math.max(requested, 1), totalPages);
+  const list = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageHref = (n: number) => (n === 1 ? `/category/${slug}` : `/category/${slug}?page=${n}`);
   return (
     <div className="pt-10 sm:pt-14">
       <p className="fade-up flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink-soft dark:text-cream-soft">
@@ -37,6 +43,25 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         {list.length ? list.map((p) => <Reveal key={p.slug}><PostRow post={p} /></Reveal>)
           : <p className="py-10 text-ink-soft dark:text-cream-soft">No posts here yet — the first one is being sorted.</p>}
       </div>
+      {totalPages > 1 && (
+        <nav aria-label="Category pages" className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 dark:border-rule-dark">
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className="flex min-h-11 items-center text-sm"><span className="arrow-nudge mr-2 rotate-180">→</span> Newer posts</Link>
+          ) : <span className="min-h-11" />}
+          <div className="flex items-center gap-2">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <Link key={n} href={pageHref(n)} aria-current={n === page ? "page" : undefined}
+                className={`flex h-11 w-11 items-center justify-center rounded-full border text-sm ${n === page ? "border-accent text-accent" : "border-rule dark:border-rule-dark"}`}>{n}</Link>
+            ))}
+          </div>
+          {page < totalPages ? (
+            <Link href={pageHref(page + 1)} className="group flex min-h-11 items-center text-sm">Older posts <span className="arrow-nudge ml-2">→</span></Link>
+          ) : <span className="min-h-11" />}
+        </nav>
+      )}
+      {all.length > 0 && (
+        <p className="mt-4 text-center text-sm text-ink-soft dark:text-cream-soft">Page {page} of {totalPages} · {all.length} posts</p>
+      )}
     </div>
   );
 }

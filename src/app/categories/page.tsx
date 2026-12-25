@@ -16,7 +16,7 @@ export default async function CategoriesPage() {
       </p>
       <div className="mt-4 grid items-end gap-6 lg:grid-cols-[1.6fr_1fr]">
         <h1 className="fade-up font-serif text-[56px] leading-none font-medium tracking-tight sm:text-[88px]" style={{ animationDelay: "80ms" }}>Categories</h1>
-        <p className="fade-up max-w-xs text-[17px] leading-relaxed" style={{ animationDelay: "160ms" }}>Three shelves, sorted daily.<br />Pick one and start reading.</p>
+        <p className="fade-up max-w-xs text-[17px] leading-relaxed" style={{ animationDelay: "160ms" }}>{categories.length} shelves, sorted daily.<br />Pick one and start reading.</p>
       </div>
       <div className="mt-10 border-t border-rule dark:border-rule-dark">
         {categories.map((c, i) => {
