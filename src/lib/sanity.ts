@@ -70,6 +70,8 @@ export async function getPosts(): Promise<Post[]> {
                 : estimateReadingTime(post);
             const mappedPost: Post = {
               ...post,
+              tags: Array.isArray(post.tags) ? post.tags : [],
+              body: Array.isArray(post.body) ? post.body : [],
               image: mainImageSource
                 ? sanityImageUrl(mainImageSource, 1600)
                 : "",
