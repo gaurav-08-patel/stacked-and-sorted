@@ -56,6 +56,7 @@ export default async function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "Stacked & Sorted",
+              alternateName: "Stacked and Sorted",
               url: siteUrl,
               description: "Trending tech and AI, explained clearly every day.",
               author: { "@type": "Person", name: "Gaurav Kumar Patel" },
