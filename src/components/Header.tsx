@@ -18,7 +18,7 @@ export default function Header({ posts, categories }: { posts: SearchPost[]; cat
     <header className="mx-auto w-full max-w-[1200px] px-4 min-[420px]:px-5 sm:px-8">
       <div className="flex flex-nowrap items-center justify-between gap-2 py-5 min-[420px]:gap-3">
         <Link href="/" className="min-w-0 shrink whitespace-nowrap font-serif text-[18px] font-semibold tracking-tight min-[420px]:text-[24px] sm:text-[32px]">
-          Stacked &amp; Sorted<span className="text-accent">.</span>
+          Stacked &amp; Sorted
         </Link>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {nav.map((item) => (

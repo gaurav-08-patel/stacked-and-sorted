@@ -4,8 +4,7 @@ export const metadata: Metadata = createMetadata({ title: "Privacy Policy", desc
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-[68ch] pt-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Privacy</p>
-      <h1 className="mt-3 font-serif text-5xl font-semibold">Privacy Policy</h1>
+      <h1 className="font-serif text-5xl font-semibold">Privacy Policy</h1>
       <p className="mt-4 text-sm text-ink-soft dark:text-cream-soft">Last updated 19 December 2026</p>
       <div className="mt-8 space-y-5 text-[17px] leading-[1.75]">
         <p>Stacked &amp; Sorted is a reading site. There are no reader accounts, and you do not need to give us personal information to read any post.</p>

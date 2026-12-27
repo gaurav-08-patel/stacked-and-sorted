@@ -11,10 +11,7 @@ export default async function CategoriesPage() {
   const latest = posts.filter((p) => p.category === categories[0]?.slug).slice(0, 3);
   return (
     <div className="pt-10 sm:pt-14">
-      <p className="fade-up flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink-soft dark:text-cream-soft">
-        <span className="inline-block h-px w-10 bg-accent" /> BROWSE BY TOPIC
-      </p>
-      <div className="mt-4 grid items-end gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid items-end gap-6 lg:grid-cols-[1.6fr_1fr]">
         <h1 className="fade-up font-serif text-[56px] leading-none font-medium tracking-tight sm:text-[88px]" style={{ animationDelay: "80ms" }}>Categories</h1>
         <p className="fade-up max-w-xs text-[17px] leading-relaxed" style={{ animationDelay: "160ms" }}>{categories.length} shelves, sorted daily.<br />Pick one and start reading.</p>
       </div>
@@ -23,8 +20,7 @@ export default async function CategoriesPage() {
           const count = posts.filter((p) => p.category === c.slug).length;
           return (
             <Reveal key={c.slug} delay={i * 70}>
-              <Link href={`/category/${c.slug}`} className="group grid items-center gap-3 border-b border-rule py-7 dark:border-rule-dark sm:grid-cols-[64px_1fr_auto_48px] sm:gap-6">
-                <span className="font-serif text-xl text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <Link href={`/category/${c.slug}`} className="group grid items-center gap-3 border-b border-rule py-7 dark:border-rule-dark sm:grid-cols-[1fr_auto_48px] sm:gap-6">
                 <span>
                   <span className="block font-serif text-[34px] leading-tight font-medium tracking-wide sm:text-[42px]">{c.title.toUpperCase()}</span>
                   <span className="mt-1 block text-[15px] text-ink-soft dark:text-cream-soft">{c.description}</span>

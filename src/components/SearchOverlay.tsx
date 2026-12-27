@@ -100,7 +100,7 @@ export default function SearchOverlay({
         className="dialog-in max-h-[calc(100dvh-7rem)] w-full max-w-xl overflow-y-auto rounded-2xl border border-rule bg-paper p-5 shadow-2xl dark:border-rule-dark dark:bg-night-soft sm:p-6"
       >
         <p className="font-serif text-2xl">
-          Search the stack<span className="text-accent">.</span>
+          Search the stack
         </p>
         <div className="mt-4 flex min-w-0 overflow-hidden rounded-xl border border-rule dark:border-rule-dark">
           <input

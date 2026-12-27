@@ -84,7 +84,7 @@ export default function ShareButton({ title, url }: { title: string; url: string
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="share-title" className="font-serif text-[26px] font-semibold leading-tight">
-                  Share this post<span className="text-accent">.</span>
+                  Share this post
                 </h2>
                 <p className="mt-1 line-clamp-2 text-sm text-ink-soft dark:text-cream-soft">{title}</p>
               </div>

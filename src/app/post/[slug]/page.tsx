@@ -135,11 +135,8 @@ export default async function PostPage({
         </p>
       </div>
       <div className="mx-auto w-full max-w-[740px]">
-        <p className="fade-up mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-          {categoryTitle(post.category)}
-        </p>
         <h1
-          className="fade-up mt-3 font-serif text-[30px] leading-[1.15] font-semibold tracking-tight min-[420px]:text-[36px] sm:text-[54px] sm:leading-[1.1]"
+          className="fade-up mt-6 font-serif text-[30px] leading-[1.15] font-semibold tracking-tight min-[420px]:text-[36px] sm:text-[54px] sm:leading-[1.1]"
           style={{ animationDelay: "80ms" }}
         >
           {post.title}

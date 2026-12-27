@@ -14,31 +14,16 @@ export default async function Home() {
   const [posts, categories] = await Promise.all([getPosts(), getCategories()]);
   const featured = posts.find((p) => p.featured) ?? posts[0];
   const rest = posts.filter((p) => p.slug !== featured.slug).slice(0, 3);
-  const today = new Date()
-    .toLocaleDateString("en-GB", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    })
-    .toUpperCase();
   return (
     <>
       <section className="pt-10 sm:pt-14">
-        <p
-          className="fade-up flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink-soft dark:text-cream-soft"
-          style={{ animationDelay: "0ms" }}
-        >
-          <span className="inline-block h-px w-10 bg-accent" /> {today}
-        </p>
-        <div className="mt-6 grid items-end gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.6fr_1fr]">
           <h1
             className="fade-up font-serif text-[44px] leading-[1.05] font-medium tracking-tight sm:text-[72px]"
             style={{ animationDelay: "90ms" }}
           >
             The internet,{" "}
             <em className="font-light">stacked and sorted for you</em>
-            <span className="text-accent">.</span>
           </h1>
           <div
             className="fade-up flex items-start justify-between gap-6 lg:justify-end"
@@ -48,13 +33,6 @@ export default async function Home() {
               Trending tech and AI, explained clearly every day. No noise, just
               the useful parts.
             </p>
-            <div className="hidden shrink-0 border-l border-rule pl-5 text-right text-[11px] font-semibold tracking-[0.18em] text-ink-soft dark:border-rule-dark dark:text-cream-soft sm:block">
-              <p>DAILY POSTS</p>
-              <p className="mt-2">CLEAR EXPLAINERS</p>
-              <p className="mt-2">
-                EST. 2026 <span className="text-accent">●</span>
-              </p>
-            </div>
           </div>
         </div>
         <nav
@@ -68,9 +46,6 @@ export default async function Home() {
               href={`/category/${c.slug}`}
               className={`group flex min-h-14 items-center gap-4 px-1 py-4 sm:px-5 ${i > 0 ? `border-t border-rule dark:border-rule-dark sm:border-l ${categories.length >= 4 && i === 2 ? "sm:border-l-0 sm:border-t lg:border-l lg:border-t-0" : categories.length >= 4 && i > 2 ? "sm:border-t lg:border-t-0" : "sm:border-t-0"}` : ""}`}
             >
-              <span className="text-sm font-semibold text-accent">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <span className="text-sm font-semibold tracking-[0.18em]">
                 {c.title.toUpperCase()}
               </span>

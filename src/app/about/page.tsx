@@ -19,15 +19,11 @@ export default async function AboutPage() {
     <div className="pt-10 sm:pt-14">
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
-          <p className="fade-up flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-accent">
-            <span className="inline-block h-px w-10 bg-accent" /> ABOUT
-          </p>
           <h1
-            className="fade-up mt-4 font-serif text-[52px] leading-[1.05] font-medium tracking-tight sm:text-[76px]"
+            className="fade-up font-serif text-[52px] leading-[1.05] font-medium tracking-tight sm:text-[76px]"
             style={{ animationDelay: "80ms" }}
           >
             Hi, I&rsquo;m <span className="text-accent">G</span>aurav
-            <span className="text-accent">.</span>
           </h1>
           <div
             className="fade-up mt-6 max-w-xl space-y-5 text-[18px] leading-relaxed"
@@ -82,7 +78,7 @@ export default async function AboutPage() {
       <section className="mt-16">
         <div className="flex items-baseline justify-between">
           <h2 className="font-serif text-3xl font-medium">
-            Start reading<span className="text-accent">.</span>
+            Start reading
           </h2>
           <Link href="/" className="group text-sm">
             View all posts <span className="arrow-nudge">→</span>

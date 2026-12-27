@@ -25,16 +25,12 @@ export default function SearchClient({
     categories.find((c) => c.slug === slug)?.title ?? slug;
   return (
     <div className="pt-10 sm:pt-14">
-      <p className="fade-up flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-ink-soft dark:text-cream-soft">
-        <span className="inline-block h-px w-10 bg-accent" /> SEARCH
-      </p>
-      <div className="mt-4 grid items-end gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="grid items-end gap-6 lg:grid-cols-[1.6fr_1fr]">
         <h1
           className="fade-up font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]"
           style={{ animationDelay: "80ms" }}
         >
           Search the <em className="font-light">stack</em>
-          <span className="text-accent">.</span>
         </h1>
         <p
           className="fade-up max-w-xs border-l border-rule pl-5 text-[16px] leading-relaxed dark:border-rule-dark"
