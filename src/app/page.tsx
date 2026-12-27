@@ -3,6 +3,7 @@ import { getPosts, getCategories, categoryTitle } from "@/lib/sanity";
 import PostRow, { Meta } from "@/components/PostRow";
 import Reveal from "@/components/Reveal";
 import ShimmerImage from "@/components/ShimmerImage";
+import BookIcon from "@/components/BookIcon";
 import type { Metadata } from "next";
 import { createMetadata } from "@/lib/seo";
 
@@ -97,7 +98,7 @@ export default async function Home() {
                 href={`/post/${featured.slug}`}
                 className="mt-2 inline-flex min-h-11 items-center gap-1 font-medium"
               >
-                Read post <span className="arrow-nudge text-accent">→</span>
+                Read post <BookIcon />
               </Link>
             </article>
           </Reveal>

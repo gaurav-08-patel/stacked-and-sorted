@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ShimmerImage from "@/components/ShimmerImage";
+import BookIcon from "@/components/BookIcon";
 import type { Post } from "@/lib/data";
 import { formatDate } from "@/lib/date";
 import { categoryTitle } from "@/lib/sanity";
@@ -49,7 +50,7 @@ export default function PostRow({ post }: { post: Post }) {
           href={`/post/${post.slug}`}
           className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium"
         >
-          Read post <span className="arrow-nudge text-accent">→</span>
+          Read post <BookIcon />
         </Link>
       </div>
     </article>

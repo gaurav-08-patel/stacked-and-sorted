@@ -161,6 +161,16 @@ a:hover > .arrow-nudge {
   transform: translateX(4px);
 }
 
+.book-icon {
+  display: inline-block;
+  flex: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .book-icon,
+a:hover > .book-icon {
+  transform: translateY(-1px) rotate(-3deg);
+}
+
 .img-zoom img {
   transition:
     transform 0.6s ease,

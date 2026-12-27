@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import ShimmerImage from "@/components/ShimmerImage";
+import BookIcon from "@/components/BookIcon";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Post, Category } from "@/lib/data";
@@ -148,7 +149,7 @@ export default function SearchClient({
                 href={`/post/${p.slug}`}
                 className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-medium"
               >
-                Read post <span className="arrow-nudge text-accent">→</span>
+                Read post <BookIcon />
               </Link>
             </div>
           </article>

@@ -6,6 +6,7 @@ import { author } from "@/lib/data";
 import { formatDate } from "@/components/PostRow";
 import Reveal from "@/components/Reveal";
 import ShimmerImage from "@/components/ShimmerImage";
+import BookIcon from "@/components/BookIcon";
 export const metadata: Metadata = createMetadata({
   title: "About",
   description:
@@ -105,7 +106,7 @@ export default async function AboutPage() {
                   href={`/post/${p.slug}`}
                   className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium"
                 >
-                  Read post <span className="arrow-nudge text-accent">→</span>
+                  Read post <BookIcon />
                 </Link>
               </article>
             </Reveal>

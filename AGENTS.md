@@ -53,7 +53,7 @@ Use tokens (`bg-paper`, `text-ink-soft`, `border-rule`, `dark:bg-night`, …), n
 - Container: `max-w-[1200px]`, side padding `px-5 sm:px-8`, centred.
 - 8pt spacing grid: use Tailwind spacing multiples (4 = half-step only for fine detail).
 - Article reading column: `max-w-[68ch]`. Related/keep-reading column: `max-w-[860px]`.
-- Signature element: **thin ruled lines** separating rows/sections (`border-rule` / `divide-rule`), plain category tabs (`AI TOOLS →`, never numbered 01/02/03 — Gaurav, 27 Dec 2026), post rows in fixed order: category · date · reading time → serif title → excerpt → "Read post →".
+- Signature element: **thin ruled lines** separating rows/sections (`border-rule` / `divide-rule`), plain category tabs (`AI TOOLS →`, never numbered 01/02/03 — Gaurav, 27 Dec 2026), post rows in fixed order: category · date · reading time → serif title → excerpt → "Read post" + open-book icon (Gaurav, 27 Dec 2026 — no arrow after Read post).
 - Corner radius: images/cards `rounded-xl`/`rounded-2xl`; pills `rounded-full`. No heavy shadows (search dialog only).
 - Tap targets ≥ 44px (`min-h-11` / `h-11 w-11`).
 
@@ -75,7 +75,7 @@ Gaurav's words: _"do not make it too much animation."_ Animation should be **fel
 - First load: masthead/page-title elements fade in with slight upward drift, staggered 0/80–90/160–180/270ms. Use class `fade-up` + inline `animationDelay`.
 - Scroll: rows, images, code blocks, pull-quotes reveal **once** via `<Reveal>` (`src/components/Reveal.tsx`, IntersectionObserver, adds `.is-visible`, then disconnects). Never re-animate on scroll back.
 - Dialogs/overlays (search): backdrop fade (`overlay-in` 300ms) + panel fade/scale (`dialog-in` 350ms). Mobile menu uses `dialog-in`.
-- Hover: title underline slides in (`.link-underline`), arrow nudges right (`.arrow-nudge`), thumbnail zooms slightly (`.img-zoom`, scale 1.03). Theme toggle cross-fades colours.
+- Hover: title underline slides in (`.link-underline`), arrow nudges right (`.arrow-nudge`), book icon lifts slightly (`.book-icon`), thumbnail zooms slightly (`.img-zoom`, scale 1.03). Theme toggle cross-fades colours.
 - Timing: 300–600ms, ease-out (`cubic-bezier(0.22,1,0.36,1)` for entrances). Animate **opacity/transform only** — no layout shift.
 - `prefers-reduced-motion` is respected in `globals.css` — never remove that block.
 - Forbidden: bounce/spring, parallax, marquees, spinning, scroll-jacking, animated gradients, anything looping.
