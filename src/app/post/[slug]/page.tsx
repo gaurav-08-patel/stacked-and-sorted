@@ -12,6 +12,9 @@ import ShimmerImage from "@/components/ShimmerImage";
 import PreviewImage from "@/components/PreviewImage";
 
 export const revalidate = 3600;
+// New posts published in Sanity after the last build are rendered on
+// demand and then cached by ISR like the statically generated ones.
+export const dynamicParams = true;
 
 // Turn plain URLs written in post text into real clickable links.
 function linkify(text: string) {
