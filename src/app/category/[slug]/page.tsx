@@ -28,7 +28,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   const pageHref = (n: number) => (n === 1 ? `/category/${slug}` : `/category/${slug}?page=${n}`);
   return (
     <div className="pt-10 sm:pt-14">
-      <h1 className="fade-up font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]" style={{ animationDelay: "80ms" }}>{cat.title}</h1>
+      <h1 className="heading-accent fade-up font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]" style={{ animationDelay: "80ms" }}>{cat.title}</h1>
       <p className="fade-up mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft dark:text-cream-soft" style={{ animationDelay: "160ms" }}>{cat.description}</p>
       <div className="-mx-5 mt-8 flex flex-nowrap gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
         {categories.map((c) => (

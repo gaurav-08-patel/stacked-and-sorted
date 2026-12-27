@@ -136,7 +136,7 @@ export default async function PostPage({
       </div>
       <div className="mx-auto w-full max-w-[740px]">
         <h1
-          className="fade-up mt-6 font-serif text-[30px] leading-[1.15] font-semibold tracking-tight min-[420px]:text-[36px] sm:text-[54px] sm:leading-[1.1]"
+          className="heading-accent fade-up mt-6 font-serif text-[30px] leading-[1.15] font-semibold tracking-tight min-[420px]:text-[36px] sm:text-[54px] sm:leading-[1.1]"
           style={{ animationDelay: "80ms" }}
         >
           {post.title}
@@ -310,7 +310,7 @@ export default async function PostPage({
       </div>
       <section className="mx-auto mt-16 w-full max-w-[740px]">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-serif text-3xl font-medium">Keep reading</h2>
+          <h2 className="heading-accent heading-accent-sm font-serif text-3xl font-medium">Keep reading</h2>
           <Link href="/" className="group text-sm">
             View all posts <span className="arrow-nudge">→</span>
           </Link>

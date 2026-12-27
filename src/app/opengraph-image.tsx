@@ -7,8 +7,9 @@ export default function OpenGraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "80px", background: "#FAF6EF", color: "#1C1712", fontFamily: "Georgia, serif" }}>
         <div style={{ display: "flex", marginTop: "0px", fontSize: "96px", lineHeight: 1.05, fontWeight: 600 }}>
-          Stacked &amp; Sorted
+          Stacked &amp; Sorted<span style={{ color: "#C7501F" }}>.</span>
         </div>
+        <div style={{ width: "96px", height: "8px", borderRadius: "999px", background: "#C7501F", marginTop: "24px" }} />
         <div style={{ display: "flex", marginTop: "28px", fontSize: "36px", fontStyle: "italic", color: "#3d362d" }}>
           The internet, stacked and sorted for you.
         </div>

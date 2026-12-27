@@ -9,7 +9,7 @@ export default function Footer() {
             href="/"
             className="inline-flex min-h-11 items-center font-serif text-xl font-semibold sm:text-2xl"
           >
-            Stacked &amp; Sorted
+            Stacked &amp; Sorted<span className="text-accent">.</span>
           </Link>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
             The internet, stacked and sorted for you.

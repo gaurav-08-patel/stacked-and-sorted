@@ -28,7 +28,7 @@ export default function SearchClient({
     <div className="pt-10 sm:pt-14">
       <div className="grid items-end gap-6 lg:grid-cols-[1.6fr_1fr]">
         <h1
-          className="fade-up font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]"
+          className="heading-accent fade-up font-serif text-[52px] leading-none font-medium tracking-tight sm:text-[80px]"
           style={{ animationDelay: "80ms" }}
         >
           Search the <em className="font-light">stack</em>

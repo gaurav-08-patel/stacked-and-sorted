@@ -20,7 +20,7 @@ export default async function Home() {
       <section className="pt-10 sm:pt-14">
         <div className="grid items-end gap-8 lg:grid-cols-[1.6fr_1fr]">
           <h1
-            className="fade-up font-serif text-[44px] leading-[1.05] font-medium tracking-tight sm:text-[72px]"
+            className="heading-accent fade-up font-serif text-[44px] leading-[1.05] font-medium tracking-tight sm:text-[72px]"
             style={{ animationDelay: "90ms" }}
           >
             The internet,{" "}
@@ -58,7 +58,7 @@ export default async function Home() {
 
       <section className="mt-12">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-serif text-3xl font-medium">Recently posted</h2>
+          <h2 className="heading-accent heading-accent-sm font-serif text-3xl font-medium">Recently posted</h2>
           <Link href="/categories" className="group text-sm">
             View all posts <span className="arrow-nudge">→</span>
           </Link>

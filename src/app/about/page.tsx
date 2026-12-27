@@ -21,7 +21,7 @@ export default async function AboutPage() {
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <h1
-            className="fade-up font-serif text-[52px] leading-[1.05] font-medium tracking-tight sm:text-[76px]"
+            className="heading-accent fade-up font-serif text-[52px] leading-[1.05] font-medium tracking-tight sm:text-[76px]"
             style={{ animationDelay: "80ms" }}
           >
             Hi, I&rsquo;m <span className="text-accent">G</span>aurav
@@ -78,7 +78,7 @@ export default async function AboutPage() {
       </div>
       <section className="mt-16">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-serif text-3xl font-medium">
+          <h2 className="heading-accent heading-accent-sm font-serif text-3xl font-medium">
             Start reading
           </h2>
           <Link href="/" className="group text-sm">
