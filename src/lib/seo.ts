@@ -42,6 +42,8 @@ export type CreateMetadataOptions = {
   author?: string;
   tags?: string[];
   noIndex?: boolean;
+  /** With noIndex, still let crawlers follow links on the page (e.g. /search). Defaults to false when noIndex is set, true otherwise. */
+  follow?: boolean;
 };
 
 export function createMetadata({
@@ -55,6 +57,7 @@ export function createMetadata({
   author,
   tags,
   noIndex = false,
+  follow,
 }: CreateMetadataOptions = {}): Metadata {
   const canonicalPath = canonical ?? path ?? "/";
   const url = canonicalPath.startsWith("http")
@@ -102,8 +105,6 @@ export function createMetadata({
     verification: {
       google: "zdxF1JQ71RCcoVG5XHkPp9DNu-AWjXU7GkwrPRUBHCQ",
     },
-    robots: noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+    robots: { index: !noIndex, follow: follow ?? !noIndex },
   };
 }

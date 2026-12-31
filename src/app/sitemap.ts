@@ -8,7 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/categories",
     "/about",
-    "/search",
+    // /search is noindex (see search/page.tsx) — keep it out of the sitemap
+    // so the two signals do not contradict each other.
     "/privacy",
     "/contact",
   ].map((p) => ({
